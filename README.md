@@ -223,7 +223,8 @@ node scripts/export-categories.mjs                      # 导出 out/source_cate
 
 - 每个 yml 的 `SITE_KEYS: site_XX` 决定采集哪个接口；改这一行即可换源，也支持逗号分隔多个。
 - 接口地址统一在 `config.example.json` 的 `sources` 里管理：当前 30 条全部是 `https://AAAAAA.COM` 占位，替换成真实地址后即可在 Actions 页手动运行。
-- 运行参数：`pageLimit`（0=全量，1-3=试跑）、`uploadMode`（turso/none）。
+- 运行参数：`pageLimit`（0=全量，1-3=试跑）、`flushPages`（**每多少页上传一次，默认 100**）、`uploadMode`（turso/none）。
+- 全量窗口：`flushPages=100` 表示每抓满 100 页就入库一次并落一次断点；调小（如 10）更抗断线，调大（如 300）批次更大、写库次数更少。
 - `fetch.mjs` 支持 `SITE_KEYS=site_01 node scripts/fetch.mjs` 或 `node scripts/fetch.mjs site_01` 只跑指定源；占位地址会打印 `[skip]` 并正常结束，不发无效请求。
 - **每个工作流存哪个库**：yml 的 `env` 段有一行 `UPLOAD_TARGET: data`，可改成 `data2` / `data3` / `none`；也可以在该接口的 `sources[].target` 里指定。
 - 库清单在 `config.example.json` 的 `targets`（`data`→`TURSO_DB_URL`、`data2`→`TURSO2_DB_URL`、`data3`→`TURSO3_DB_URL`）。新库要先建表：`node scripts/init-db.mjs --target data2` 或 `--all-targets`。

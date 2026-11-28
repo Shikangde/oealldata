@@ -2,7 +2,7 @@
 
 只负责 **手动单接口全量**：50 个工作流，一接口一个，全部 workflow_dispatch，无任何定时。
 
-- 数据分配：接口 1–25 → 库 `data`；接口 26–50 → 库 `data2`（写在各 yml 的 `UPLOAD_TARGET`）
+- 数据分配：每 5 个接口共用一个库 —— 01-05→t1、06-10→t2 … 46-50→t10（写在各 yml 的 `UPLOAD_TARGET`）
 - 接口地址：`config.json` 的 `sources`（当前全是 `https://AAAAAA.COM` 占位，改 `baseUrl`）
 - 日志：每个影片库一份 + 独立日志库 `log` 一份
 
@@ -21,4 +21,4 @@ gh repo create <你的账号>/oetv-sync-full --private --source=. --remote=origi
 
 ## 本仓不含
 
-定时增量工作流（update.yml）在另一个仓库 **oetv-sync-update**。
+定时增量工作流（update-01-25.yml / update-26-50.yml）在另一个仓库 **oetv-sync-update**。

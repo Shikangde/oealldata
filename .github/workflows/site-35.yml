@@ -1,18 +1,22 @@
-# 单接口全量采集：site_35（接口35）
+# 单接口全量采集：site_35（接口35，写入库 t7）
 # 仅手动触发（workflow_dispatch），不设定时任务。
-# 管理方式（都在本文件或 config.example.json 里改，不用改代码）：
+# 管理方式：
 #   1) SITE_KEYS 决定本工作流采集哪个接口；
-#   2) UPLOAD_TARGET 决定本工作流的数据存哪个数据库（data / data2 / data3 / none）；
-#   3) 接口真实地址在 config.example.json 的 sources 里找 "site_35" 改 baseUrl（同时可用 target 指定该接口的库）。
+#   2) UPLOAD_TARGET 决定写哪个库（本文件写死 t7，即接口 31-35 共用的库）；
+#   3) 接口真实地址在 config.json 的 sources 里找 "site_35" 改 baseUrl。
 name: 单接口全量 site_35 接口35
 
 on:
   workflow_dispatch:
     inputs:
       pageLimit:
-        description: 最多抓几页（0=全量；填 1-3 可先试跑）
+        description: '最多抓几页（0=全量；填 1-3 可先试跑）'
         type: string
         default: '0'
+      flushPages:
+        description: '每多少页上传一次（默认 100）'
+        type: string
+        default: '100'
 
 concurrency:
   group: site-35-full
@@ -36,21 +40,17 @@ jobs:
           MODE: full
           FULL_REBUILD: 'true'
           SITE_KEYS: site_35
-          # ↓ 这个工作流写入的数据库：data（接口 1-25 → data，26-50 → data2；改这一行即可）
-          UPLOAD_TARGET: data2
+          UPLOAD_TARGET: t7
           UPLOAD_MODE: turso
           PAGE_LIMIT: ${{ github.event.inputs.pageLimit || '0' }}
+          PAGE_FLUSH: ${{ github.event.inputs.flushPages || '100' }}
           RUN_ID: ${{ github.run_id }}
           RUN_TRIGGER: ${{ github.event_name }}
           RUN_REPO: ${{ github.repository }}
           RUN_ACTOR: ${{ github.actor }}
-          # 三个影片库的凭证（按 config.targets 的 envUrl/envToken 取，用不到的留空即可）
-          TURSO_DB_URL: ${{ secrets.TURSO_DB_URL }}
-          TURSO_DB_AUTH_TOKEN: ${{ secrets.TURSO_DB_AUTH_TOKEN }}
-          TURSO2_DB_URL: ${{ secrets.TURSO2_DB_URL }}
-          TURSO2_DB_AUTH_TOKEN: ${{ secrets.TURSO2_DB_AUTH_TOKEN }}
-          TURSO3_DB_URL: ${{ secrets.TURSO3_DB_URL }}
-          TURSO3_DB_AUTH_TOKEN: ${{ secrets.TURSO3_DB_AUTH_TOKEN }}
+          # 本库 + 日志库的凭证（t7/tk7 = 接口 31-35 的库；LOG_TURSO_DB_URL/LOG_TURSO_DB_AUTH_TOKEN = 日志库）
+          t7: ${{ secrets.t7 }}
+          tk7: ${{ secrets.tk7 }}
           LOG_TURSO_DB_URL: ${{ secrets.LOG_TURSO_DB_URL }}
           LOG_TURSO_DB_AUTH_TOKEN: ${{ secrets.LOG_TURSO_DB_AUTH_TOKEN }}
         run: node scripts/fetch.mjs
