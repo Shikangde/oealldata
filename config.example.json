@@ -1,0 +1,372 @@
+{
+  "sources": [
+    {
+      "key": "site_01",
+      "name": "接口01",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_02",
+      "name": "接口02",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_03",
+      "name": "接口03",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_04",
+      "name": "接口04",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_05",
+      "name": "接口05",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_06",
+      "name": "接口06",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_07",
+      "name": "接口07",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_08",
+      "name": "接口08",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_09",
+      "name": "接口09",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_10",
+      "name": "接口10",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_11",
+      "name": "接口11",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_12",
+      "name": "接口12",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_13",
+      "name": "接口13",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_14",
+      "name": "接口14",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_15",
+      "name": "接口15",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_16",
+      "name": "接口16",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_17",
+      "name": "接口17",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_18",
+      "name": "接口18",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_19",
+      "name": "接口19",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_20",
+      "name": "接口20",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_21",
+      "name": "接口21",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_22",
+      "name": "接口22",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_23",
+      "name": "接口23",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_24",
+      "name": "接口24",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_25",
+      "name": "接口25",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data"
+    },
+    {
+      "key": "site_26",
+      "name": "接口26",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_27",
+      "name": "接口27",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_28",
+      "name": "接口28",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_29",
+      "name": "接口29",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_30",
+      "name": "接口30",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_31",
+      "name": "接口31",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_32",
+      "name": "接口32",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_33",
+      "name": "接口33",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_34",
+      "name": "接口34",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_35",
+      "name": "接口35",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_36",
+      "name": "接口36",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_37",
+      "name": "接口37",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_38",
+      "name": "接口38",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_39",
+      "name": "接口39",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_40",
+      "name": "接口40",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_41",
+      "name": "接口41",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_42",
+      "name": "接口42",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_43",
+      "name": "接口43",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_44",
+      "name": "接口44",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_45",
+      "name": "接口45",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_46",
+      "name": "接口46",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_47",
+      "name": "接口47",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_48",
+      "name": "接口48",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_49",
+      "name": "接口49",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    },
+    {
+      "key": "site_50",
+      "name": "接口50",
+      "baseUrl": "https://AAAAAA.COM",
+      "target": "data2"
+    }
+  ],
+  "fetch": {
+    "mode": "full",
+    "incremental": {
+      "latestPages": 5,
+      "minPages": 1,
+      "maxPages": 0,
+      "stopThreshold": 0.6,
+      "stopConsecutive": 2
+    },
+    "concurrency": 2,
+    "retries": 3,
+    "retryDelayMs": 2000,
+    "pageDelayMs": 800,
+    "timeoutMs": 15000,
+    "filterAdult": false,
+    "includeCategories": [],
+    "excludeCategories": []
+  },
+  "upload": {
+    "mode": "turso",
+    "endpoint": "",
+    "token": "",
+    "batchSize": 500,
+    "target": "data"
+  },
+  "d1": {
+    "accountId": "",
+    "databaseId": "42c01132-be24-45b8-8979-37893fe3ac91",
+    "apiToken": ""
+  },
+  "turso": {
+    "url": "",
+    "authToken": ""
+  },
+  "output": {
+    "dir": "out",
+    "jsonl": "vod.jsonl",
+    "sql": "vod.sql",
+    "checkpoint": ".checkpoint.json",
+    "failures": "failures.json",
+    "state": "state.json",
+    "runLog": "run.log"
+  },
+  "targets": {
+    "data": {
+      "kind": "data",
+      "envUrl": "TURSO_DB_URL",
+      "envToken": "TURSO_DB_AUTH_TOKEN"
+    },
+    "data2": {
+      "kind": "data",
+      "envUrl": "TURSO2_DB_URL",
+      "envToken": "TURSO2_DB_AUTH_TOKEN"
+    },
+    "data3": {
+      "kind": "data",
+      "envUrl": "TURSO3_DB_URL",
+      "envToken": "TURSO3_DB_AUTH_TOKEN"
+    },
+    "log": {
+      "kind": "log",
+      "envUrl": "LOG_TURSO_DB_URL",
+      "envToken": "LOG_TURSO_DB_AUTH_TOKEN"
+    }
+  },
+  "logging": {
+    "bySource": true
+  }
+}
