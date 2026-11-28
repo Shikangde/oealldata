@@ -2,152 +2,152 @@
   "sources": [
     {
       "key": "site_01",
-      "name": "接口01",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "索尼资源",
+      "baseUrl": "https://suonizy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_02",
-      "name": "接口02",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "最大资源",
+      "baseUrl": "https://www.zuidazy.co/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_03",
-      "name": "接口03",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "360资源",
+      "baseUrl": "https://www.360zy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_04",
-      "name": "接口04",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "如意资源",
+      "baseUrl": "https://cj.rycjapi.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_05",
-      "name": "接口05",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "魔都资源",
+      "baseUrl": "https://moduzy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_06",
-      "name": "接口06",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "豪华资源",
+      "baseUrl": "https://huohuzy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_07",
-      "name": "接口07",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "电影天堂",
+      "baseUrl": "https://dyttzyw.tv/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_08",
-      "name": "接口08",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "无尽资源",
+      "baseUrl": "https://api.wsyzy.net/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_09",
-      "name": "接口09",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "极速资源",
+      "baseUrl": "https://www.jisuzy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_10",
-      "name": "接口10",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "虎牙资源",
+      "baseUrl": "https://huyazy.net/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_11",
-      "name": "接口11",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "豆瓣资源",
+      "baseUrl": "https://dbzy.tv/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_12",
-      "name": "接口12",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "天涯影视",
+      "baseUrl": "https://tyyszy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_13",
-      "name": "接口13",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "猫眼资源",
+      "baseUrl": "https://www.maoyanzy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_14",
-      "name": "接口14",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "牛牛资源",
+      "baseUrl": "https://api.niuniuzy.me/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_15",
-      "name": "接口15",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "OK资源",
+      "baseUrl": "https://okzyw.cc/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_16",
-      "name": "接口16",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "鸭鸭资源",
+      "baseUrl": "https://yayazy2.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_17",
-      "name": "接口17",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "爱奇艺资源",
+      "baseUrl": "https://www.iqiyizy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_18",
-      "name": "接口18",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "淘片资源",
+      "baseUrl": "https://taopianapi.com/cjapi/mc10/vod/json.html",
       "target": "data"
     },
     {
       "key": "site_19",
-      "name": "接口19",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "百度资源",
+      "baseUrl": "https://api.apibdzy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_20",
-      "name": "接口20",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "U酷资源",
+      "baseUrl": "https://api.ukuapi88.com/api.php/provide/art",
       "target": "data"
     },
     {
       "key": "site_21",
-      "name": "接口21",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "iKun资源",
+      "baseUrl": "https://ikunzyapi.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_22",
-      "name": "接口22",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "快车资源",
+      "baseUrl": "https://caiji.kuaichezy.org/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_23",
-      "name": "接口23",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "金鹰资源",
+      "baseUrl": "https://jinyingzy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_24",
-      "name": "接口24",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "樱花资源",
+      "baseUrl": "https://m3u8.apiyhzy.com/api.php/provide/vod",
       "target": "data"
     },
     {
       "key": "site_25",
-      "name": "接口25",
-      "baseUrl": "https://AAAAAA.COM",
+      "name": "优质资源",
+      "baseUrl": "https://api.yyzy-tv.vip/inc/api_mac10.php",
       "target": "data"
     },
     {
