@@ -314,6 +314,7 @@
     "retries": 3,
     "retryDelayMs": 2000,
     "pageDelayMs": 800,
+    "pageFlush": 100,
     "timeoutMs": 15000,
     "filterAdult": false,
     "includeCategories": [],
