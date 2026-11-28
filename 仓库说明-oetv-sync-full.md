@@ -1,6 +1,6 @@
 # oetv-sync-full（多接口全量）
 
-只负责 **手动单接口全量**：56 个工作流（50 个采集 + 6 个库运维），一接口一个，全部 workflow_dispatch，无任何定时。
+只负责 **手动单接口全量**：50 个工作流，一接口一个，全部 workflow_dispatch，无任何定时。
 
 - 数据分配：接口 1–25 → 库 `data`；接口 26–50 → 库 `data2`（写在各 yml 的 `UPLOAD_TARGET`）
 - 接口地址：`config.json` 的 `sources`（当前全是 `https://AAAAAA.COM` 占位，改 `baseUrl`）
