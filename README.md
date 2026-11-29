@@ -1,4 +1,4 @@
-> **1.5.0 修复**：全量采集跑完大量页（约 13 万条以上）时 `allRecords.push(...r.records)` 会因展开参数过多触发 `RangeError: Maximum call stack size exceeded`，已改为逐条 push。数据不会丢——崩溃发生在采集完成、汇总产物阶段，各窗口已提前入库。
+> **1.5.2 修复**：全量采集跑完大量页（约 13 万条以上）时 `allRecords.push(...r.records)` 会因展开参数过多触发 `RangeError: Maximum call stack size exceeded`，已改为逐条 push。数据不会丢——崩溃发生在采集完成、汇总产物阶段，各窗口已提前入库。
 
 # oetv-sync-multi · 多接口增量更新（v1.2.4）
 
@@ -225,8 +225,7 @@ node scripts/export-categories.mjs                      # 导出 out/source_cate
 
 - 每个 yml 的 `SITE_KEYS: site_XX` 决定采集哪个接口；改这一行即可换源，也支持逗号分隔多个。
 - 接口地址统一在 `config.example.json` 的 `sources` 里管理：当前 30 条全部是 `https://AAAAAA.COM` 占位，替换成真实地址后即可在 Actions 页手动运行。
-- 运行参数：`pageLimit`（0=全量，1-3=试跑）、`flushPages`（**每多少页上传一次，默认 100**）、`uploadMode`（turso/none）。
-- 全量窗口：`flushPages=100` 表示每抓满 100 页就入库一次并落一次断点；调小（如 10）更抗断线，调大（如 300）批次更大、写库次数更少。
+- 运行参数：`pageLimit`（0=全量，1-3=试跑）、`uploadMode`（turso/none）。
 - `fetch.mjs` 支持 `SITE_KEYS=site_01 node scripts/fetch.mjs` 或 `node scripts/fetch.mjs site_01` 只跑指定源；占位地址会打印 `[skip]` 并正常结束，不发无效请求。
 - **每个工作流存哪个库**：yml 的 `env` 段有一行 `UPLOAD_TARGET: data`，可改成 `data2` / `data3` / `none`；也可以在该接口的 `sources[].target` 里指定。
 - 库清单在 `config.example.json` 的 `targets`（`data`→`TURSO_DB_URL`、`data2`→`TURSO2_DB_URL`、`data3`→`TURSO3_DB_URL`）。新库要先建表：`node scripts/init-db.mjs --target data2` 或 `--all-targets`。
@@ -296,3 +295,16 @@ node scripts/make-two-repos.mjs                 # 输出到 ../oetv-sync-update 
 node scripts/make-two-repos.mjs --out-root ../repos
 ```
 两个目录都是可直接 `git init` 推送的完整仓库，各自带 `仓库说明-*.md`。
+
+## 剧名前缀（namePrefix）
+
+每个接口在 config.json 里带一个 `namePrefix` 字段，控制剧名是否拼源站分类名：
+
+- `true`（缺省）：入库名 = `分类名-片名`，如 `国产动漫-借命灯`；`name_norm` 仍是原片名，跨源照样归并
+- `false`：入库名就是原片名，不加前缀
+
+当前分配：site_01–25 为 `false`（保持 t1–t5 既有数据的原貌），site_26–50 为 `true`。
+
+分类名来自每个源采集前的 `?ac=list` 返回（`class[].type_name`），接口不返回栏目名时按 `type_id` 查该次拉到的字典补；字典拉取失败只影响前缀，不中断采集。
+
+前缀只在影片首次插入时写入；已存在的行 upsert 时 `name` 不动，源站后续改名不会影响老数据。

@@ -52,6 +52,8 @@ function resolveSources() {
       baseUrl: ((i === 0 ? process.env.SOURCE_BASE_URL : undefined) || s.baseUrl || '').replace(/\/+$/, ''),
       // 该接口的数据写进哪个库（config.targets 里的名字）；留空跟随 UPLOAD_TARGET
       target: String(s.target || '').trim(),
+      // 剧名是否加「分类名-」前缀；缺省 true，config 里写 false 表示不加
+      namePrefix: s.namePrefix !== false,
     }))
     .filter((s) => s.baseUrl);
 
@@ -350,11 +352,9 @@ async function fetchSource(src) {
       for (const item of list) {
         const rec = mapVod(item, src.key, src.name);
         if (!rec.type_name && classMap.size) rec.type_name = classMap.get(String(rec.type_id)) || '';
-        const cat = resolveCategory(rec.type_name);
-        rec.big_id = cat ? cat.big_id : null;
-        rec.big_name = cat ? cat.big_name : null;
-        rec.category_id = cat ? (cat.sub_id || cat.big_id) : null;
-        rec.category_name = cat ? (cat.sub_name || cat.big_name) : null;
+        // 剧名前缀源站分类名（如「动漫-更衣人偶坠入爱河」），由 config 里该源的 namePrefix 控制（false=不加）；name_norm 仍用原片名，跨源仍可归并
+        const catName = String(rec.type_name || '').trim();
+        if (src.namePrefix !== false && catName && !rec.name.startsWith(catName + '-')) rec.name = catName + '-' + rec.name;
         if (fetchCfg.filterAdult && isAdult(rec.type_name)) continue;
         if (!matchCategory(rec.type_name)) continue;
         if (!rec.vod_id) continue;
@@ -404,11 +404,9 @@ async function fetchSource(src) {
       for (const item of list) {
         const rec = mapVod(item, src.key, src.name);
         if (!rec.type_name && classMap.size) rec.type_name = classMap.get(String(rec.type_id)) || '';
-        const cat = resolveCategory(rec.type_name);
-        rec.big_id = cat ? cat.big_id : null;
-        rec.big_name = cat ? cat.big_name : null;
-        rec.category_id = cat ? (cat.sub_id || cat.big_id) : null;
-        rec.category_name = cat ? (cat.sub_name || cat.big_name) : null;
+        // 剧名前缀源站分类名（如「动漫-更衣人偶坠入爱河」），由 config 里该源的 namePrefix 控制（false=不加）；name_norm 仍用原片名，跨源仍可归并
+        const catName = String(rec.type_name || '').trim();
+        if (src.namePrefix !== false && catName && !rec.name.startsWith(catName + '-')) rec.name = catName + '-' + rec.name;
         if (fetchCfg.filterAdult && isAdult(rec.type_name)) continue;
         if (!matchCategory(rec.type_name)) continue;
         if (!rec.vod_id) continue;

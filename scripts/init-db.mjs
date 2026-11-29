@@ -7,6 +7,7 @@
  *   node scripts/init-db.mjs --log       # 只建日志库（sync_runs / sync_results / full_progress）
  *   node scripts/init-db.mjs --target data2        # 只建 config.targets 里的 data2 库（新开的库要先跑这个）
  *   node scripts/init-db.mjs --all-targets         # 把 config.targets 里所有配置了凭证的库都建一遍
+ *   node scripts/init-db.mjs --with-categories     # 额外灌 85 条分类字典（默认不灌）
  *
  * 凭证：环境变量 > 仓库根 .env
  *   影片库：TURSO_DB_URL / TURSO_DB_AUTH_TOKEN
@@ -79,7 +80,7 @@ async function run(target) {
   await post(allStmts);
 
   // 影片库额外 seed 固定分类字典（幂等，id 与 category.mjs 保持一致）
-  if (allNeed.includes('vod_items')) {
+  if (WITH_CATEGORIES && allNeed.includes('vod_items')) {
     const seed = categoryRows().map(([id, parentId, name, slug, order]) => ({
       sql: 'INSERT INTO vod_categories (id, parent_id, name, slug, sort_order) VALUES (?, ?, ?, ?, ?) ' +
            'ON CONFLICT(id) DO UPDATE SET parent_id=excluded.parent_id, name=excluded.name, slug=excluded.slug, sort_order=excluded.sort_order',
@@ -99,6 +100,7 @@ async function run(target) {
 }
 
 const argv = process.argv.slice(2);
+const WITH_CATEGORIES = argv.includes('--with-categories'); // 默认不建分类字典（本项目不用分类表）
 const onlyData = argv.includes('--data');
 const onlyLog = argv.includes('--log');
 const allTargets = argv.includes('--all-targets');
